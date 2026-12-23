@@ -24,16 +24,17 @@ h1,h2,h3{font-family:Oswald,'Arial Narrow',sans-serif;font-weight:600;line-heigh
 a{color:inherit}p{margin:0}video,img{display:block;max-width:100%}
 :focus-visible{outline:3px solid var(--neon);outline-offset:3px;border-radius:6px}
 .w{max-width:1160px;margin:0 auto;padding:0 28px}
-.bt{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:12px 30px;border-radius:999px;background:var(--neon);color:#04130a;font-weight:650;font-size:17px;text-decoration:none;border:0;cursor:pointer;transition:box-shadow .15s,transform .15s}
-.bt:hover{box-shadow:0 0 34px rgba(47,240,122,.5);transform:translateY(-2px)}
+.bt{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:12px 30px;border-radius:999px;background:rgba(6,20,13,.78);color:#fff;font-weight:650;font-size:17px;text-decoration:none;border:1.5px solid var(--neon);box-shadow:0 0 14px rgba(47,240,122,.20);cursor:pointer;transition:box-shadow .18s,background .18s,transform .18s}
+.bt:hover,.bt:focus-visible{background:rgba(0,128,55,.34);box-shadow:0 0 8px rgba(47,240,122,.6),0 0 36px rgba(47,240,122,.45),inset 0 0 16px rgba(47,240,122,.2);transform:translateY(-2px)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(60vmax 46vmax at 50% 46%,rgba(0,150,72,.36),rgba(0,128,55,.14) 45%,transparent 72%)}
 .topo{position:absolute;inset:0 0 auto;z-index:3}.topo .w{display:flex;align-items:center;justify-content:space-between;min-height:84px}.topo img{height:46px;width:auto}
-.topo a:last-child{font-size:15.5px;color:var(--fr)}
-.capa{position:relative;overflow:hidden;isolation:isolate}
+
+.capa{position:relative;overflow:hidden;}
 .capa .w{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);align-items:center;min-height:min(100svh,820px);padding-top:84px;gap:12px}
 .capa h1{font-size:clamp(40px,5.4vw,74px)}
 .capa .sub{margin:24px 0 34px;max-width:45ch;font-size:19px;color:#cfdbd5}
 .capa small{display:block;margin-top:16px;font-size:15px;color:var(--fr)}
-.obj{position:relative}.obj::before{content:"";position:absolute;inset:-22%;z-index:-1;background:radial-gradient(closest-side,rgba(0,150,64,.5),rgba(0,128,55,.2) 48%,transparent)}
+.obj{position:relative}
 .obj video{width:112%;max-width:none;margin:0 -6%;mix-blend-mode:screen;height:auto;aspect-ratio:1}
 section{padding:100px 0}h2{font-size:clamp(32px,4vw,52px)}
 .claro{background:#fff;color:var(--ink)}.claro p{color:var(--ink2)}
@@ -44,10 +45,10 @@ section{padding:100px 0}h2{font-size:clamp(32px,4vw,52px)}
 .op span{display:flex;align-items:center;min-height:60px;padding:10px 16px;border-radius:10px;background:#fff;border:1.5px solid #cbd8d0;color:var(--ink);font-size:16px;line-height:1.3}
 .op input:checked+span{border-color:var(--logo);background:var(--logo);color:#fff}.op input:focus-visible+span{outline:3px solid var(--logo);outline-offset:2px}
 input[type=range]{width:100%;height:32px;accent-color:var(--logo);margin:0 0 20px}output{color:var(--logo);white-space:nowrap}
-.res{background:var(--logo);color:#fff;padding:40px;display:flex;flex-direction:column;justify-content:center}.res p{color:#fff}
-.res .n{font:600 clamp(48px,6vw,76px)/1 Oswald,sans-serif;font-variant-numeric:tabular-nums;margin:10px 0 4px}
-.res .h{padding-bottom:22px;margin-bottom:22px;border-bottom:1px solid rgba(255,255,255,.35)}
-.res .bt{background:#fff;color:#04130a;margin-top:26px}.res .bt:hover{box-shadow:0 0 30px rgba(255,255,255,.4)}
+.res{background:var(--cx);color:#fff;padding:40px;display:flex;flex-direction:column;justify-content:center}.res p{color:#fff}
+.res .n{color:var(--neon);text-shadow:0 0 28px rgba(47,240,122,.35);font:600 clamp(48px,6vw,76px)/1 Oswald,sans-serif;font-variant-numeric:tabular-nums;margin:10px 0 4px}
+.res .h{padding-bottom:22px;margin-bottom:22px;border-bottom:1px solid var(--ln)}
+.res .bt{margin-top:26px}
 .obs{font-size:14.5px;margin-top:16px}
 .tres{margin-top:26px}.tres>div{display:grid;grid-template-columns:4fr 7fr;gap:48px;padding:44px 0;border-top:1px solid var(--ln);align-items:start}.tres>div:first-child{border-top:0}
 .tres h3{font-size:30px}.tres p{color:var(--fr);max-width:60ch}.tres p+p{margin-top:12px}.tres .ex{color:var(--tx)}
@@ -58,7 +59,7 @@ input[type=range]{width:100%;height:32px;accent-color:var(--logo);margin:0 0 20p
 .duo{display:grid;align-items:start;grid-template-columns:5fr 7fr;gap:72px}.nao{list-style:none;padding:0;margin:26px 0 0}.nao li{padding:14px 0;border-top:1px solid var(--ln);color:var(--fr)}
 details{border-top:1px solid var(--ln)}details:last-child{border-bottom:1px solid var(--ln)}summary{cursor:pointer;list-style:none;font-weight:600;padding:20px 40px 20px 0;position:relative}summary::-webkit-details-marker{display:none}
 summary::after{content:"+";position:absolute;right:6px;top:14px;font-size:26px;font-weight:400;color:var(--neon)}details[open] summary::after{content:"\2013"}details p{color:var(--fr);padding:0 0 22px;max-width:62ch}
-.fim{text-align:center;position:relative;overflow:hidden;isolation:isolate;padding:130px 0}.fim::before{content:"";position:absolute;z-index:-1;left:50%;top:50%;width:1100px;height:620px;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(0,150,64,.5),transparent)}
+.fim{text-align:center;position:relative;overflow:hidden;;padding:130px 0}
 .fim h2{max-width:18ch;margin:0 auto 30px}.fim small{display:block;margin-top:16px;color:#cfdbd5;font-size:15px}
 footer{border-top:1px solid var(--ln);padding:34px 0 46px;color:var(--fr);font-size:14.5px}footer .w{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center}footer span{margin-right:auto}
 /* segmentos: abas so com CSS */
@@ -70,11 +71,15 @@ footer{border-top:1px solid var(--ln);padding:34px 0 46px;color:var(--fr);font-s
 .seg .zap{background:var(--cx);border-radius:14px;padding:24px;display:grid;gap:10px;margin:0}.seg .zap p{margin:0;max-width:84%;padding:11px 15px;border-radius:12px 12px 12px 3px;background:var(--logo);color:#fff;font-size:16px;line-height:1.45;justify-self:start}.seg .zap .eu{background:#26332d;border-radius:12px 12px 3px 12px;justify-self:end}
 .num p{margin:0;color:var(--fr)}.num b{display:block;font:600 clamp(54px,6vw,84px)/1.05 Oswald,sans-serif;color:var(--tx);margin:4px 0 18px}.num .faz{color:var(--tx);border-top:3px solid var(--logo);padding-top:16px;max-width:44ch}.num strong{color:var(--neon)}
 .abas .leg{margin:18px 0 0;font-size:14.5px;color:var(--fr)}
-#g-varejo:checked~.bts [for=g-varejo]{background:var(--logo);border-color:var(--logo);color:#fff}#g-varejo:checked~.p-varejo{display:grid}#g-varejo:focus-visible~.bts [for=g-varejo]{outline:3px solid var(--neon);outline-offset:3px}
-#g-servicos:checked~.bts [for=g-servicos]{background:var(--logo);border-color:var(--logo);color:#fff}#g-servicos:checked~.p-servicos{display:grid}#g-servicos:focus-visible~.bts [for=g-servicos]{outline:3px solid var(--neon);outline-offset:3px}
-#g-recorrente:checked~.bts [for=g-recorrente]{background:var(--logo);border-color:var(--logo);color:#fff}#g-recorrente:checked~.p-recorrente{display:grid}#g-recorrente:focus-visible~.bts [for=g-recorrente]{outline:3px solid var(--neon);outline-offset:3px}
-#g-industria:checked~.bts [for=g-industria]{background:var(--logo);border-color:var(--logo);color:#fff}#g-industria:checked~.p-industria{display:grid}#g-industria:focus-visible~.bts [for=g-industria]{outline:3px solid var(--neon);outline-offset:3px}
+#g-varejo:checked~.bts [for=g-varejo]{background:rgba(0,128,55,.34);border-color:var(--neon);color:#fff;box-shadow:0 0 18px rgba(47,240,122,.35)}#g-varejo:checked~.p-varejo{display:grid}#g-varejo:focus-visible~.bts [for=g-varejo]{outline:3px solid var(--neon);outline-offset:3px}
+#g-servicos:checked~.bts [for=g-servicos]{background:rgba(0,128,55,.34);border-color:var(--neon);color:#fff;box-shadow:0 0 18px rgba(47,240,122,.35)}#g-servicos:checked~.p-servicos{display:grid}#g-servicos:focus-visible~.bts [for=g-servicos]{outline:3px solid var(--neon);outline-offset:3px}
+#g-recorrente:checked~.bts [for=g-recorrente]{background:rgba(0,128,55,.34);border-color:var(--neon);color:#fff;box-shadow:0 0 18px rgba(47,240,122,.35)}#g-recorrente:checked~.p-recorrente{display:grid}#g-recorrente:focus-visible~.bts [for=g-recorrente]{outline:3px solid var(--neon);outline-offset:3px}
+#g-industria:checked~.bts [for=g-industria]{background:rgba(0,128,55,.34);border-color:var(--neon);color:#fff;box-shadow:0 0 18px rgba(47,240,122,.35)}#g-industria:checked~.p-industria{display:grid}#g-industria:focus-visible~.bts [for=g-industria]{outline:3px solid var(--neon);outline-offset:3px}
 @media(max-width:760px){.pn{grid-template-columns:1fr;gap:28px}.pn .exs{margin:0}.bts{display:grid;grid-template-columns:1fr 1fr}.bts label{padding:8px 14px;justify-content:center;text-align:center}}
+.volta{margin-top:88px}.volta h2{max-width:20ch}.volta #hv{white-space:nowrap}
+.gan{display:grid;grid-template-columns:1fr 1fr;gap:0 56px;margin:36px 0 40px}.gan>div{border-top:3px solid var(--logo);padding:20px 0 30px}.gan h3{font-size:27px}.gan p{margin-top:8px;max-width:44ch}
+.volta .dono{color:var(--ink);font-weight:500}
+@media(max-width:760px){.gan{grid-template-columns:1fr}.volta{margin-top:64px}}
 .barra{display:none}
 @media(max-width:860px){
  .capa .w{grid-template-columns:1fr;padding-bottom:56px;padding-top:76px;min-height:0}.obj{order:-1;max-width:330px;margin:0 auto -26px;width:100%}.capa .sub{margin:18px 0 26px;font-size:18px}
@@ -87,7 +92,7 @@ footer{border-top:1px solid var(--ln);padding:34px 0 46px;color:var(--fr);font-s
 </style>
 </head>
 <body>
-<header class="topo"><div class="w"><a href="/" aria-label="Marco Verde, página inicial"><img src="/assets/logo.svg" alt="Marco Verde" width="182" height="46"></a><a href="#conta">Fazer a conta</a></div></header>
+<header class="topo"><div class="w"><a href="/" aria-label="Marco Verde, página inicial"><img src="/assets/logo.svg" alt="Marco Verde" width="182" height="46"></a></div></header>
 <main>
 <div class="capa" id="capa"><div class="w"><div>
 <h1>A tarefa repetitiva sai da sua equipe. A equipe fica.</h1>
@@ -109,7 +114,14 @@ footer{border-top:1px solid var(--ln);padding:34px 0 46px;color:var(--fr);font-s
 <label class="r" for="sal">Custo mensal de cada uma <output id="o3" for="sal">R$ 3.000</output></label><input type="range" id="sal" min="1500" max="10000" step="100" value="3000">
 </form><div class="res" aria-live="polite"><p>Essa tarefa custa por ano</p><p class="n" id="n">R$ 5.400</p><p class="h" id="h">São 33 horas de trabalho por mês.</p>
 <p>Esse valor já sai do seu caixa hoje, dentro da folha. A pergunta é o que mais essa pessoa faria com o tempo de volta.</p><a class="bt" id="bz" data-wa="">Mandar essa conta no WhatsApp</a></div></div>
-<p class="obs">Estimativa com 22 dias úteis e contrato de 220 horas por mês. Inclua os encargos no custo de cada pessoa.</p></div></section>
+<p class="obs">Estimativa com 22 dias úteis e contrato de 220 horas por mês. Inclua os encargos no custo de cada pessoa.</p>
+<div class="volta"><h2>E se essas <span id="hv">33 horas</span> voltassem para a sua equipe?</h2>
+<p class="lead">Ninguém precisa sair. Com a tarefa repetitiva fora do caminho, sobra tempo para o trabalho que só gente faz bem.</p>
+<div class="gan"><div><h3>Atender melhor</h3><p>Ouvir o cliente com calma, resolver na primeira conversa e lembrar do que ele pediu.</p></div>
+<div><h3>Vender mais</h3><p>Ligar para quem pediu orçamento e sumiu, visitar, buscar cliente novo.</p></div>
+<div><h3>Aprender outra área</h3><p>Treinar a equipe e preparar cada pessoa para cuidar de mais uma parte da empresa.</p></div>
+<div><h3>Conferir em vez de repetir</h3><p>O sistema faz. A pessoa revisa, percebe o que está estranho e sugere como melhorar.</p></div></div>
+<p class="lead dono">Para você também muda. Com todo mundo afogado em tarefa, fica difícil saber quem é bom. Com a equipe livre, dá para ver quem quer crescer e investir nessa pessoa.</p></div></div></section>
 
 <section class="seg" id="segmentos"><div class="w"><h2>Montado para o seu tipo de negócio</h2><p class="lead">O atendimento conhece os seus produtos e serviços. O painel mostra os números que importam no seu ramo e sugere o que fazer com eles.</p><div class="abas"><input type="radio" name="seg" id="g-varejo" checked><input type="radio" name="seg" id="g-servicos"><input type="radio" name="seg" id="g-recorrente"><input type="radio" name="seg" id="g-industria"><div class="bts"><label for="g-varejo">Loja e varejo</label><label for="g-servicos">Serviços</label><label for="g-recorrente">Venda recorrente</label><label for="g-industria">Indústria</label></div>
 <div class="pn p-varejo"><p class="exs">Material de construção, loja de tintas, papelaria, roupas, autopeças, utilidades.</p><div class="zap"><p class="eu">vocês têm tinta acrílica branca de 18 litros?</p><p>Temos sim. É para parede interna ou externa?</p><p class="eu">externa</p><p>Certo. Quer que eu separe para retirar hoje?</p></div><div class="num"><p>Estoque da tinta branca 18 L</p><b>6 dias</b><p class="faz"><strong>O que fazer:</strong> Faça o pedido até quinta. Nos últimos três meses ela vendeu mais no fim do mês.</p></div></div>
@@ -144,7 +156,7 @@ footer{border-top:1px solid var(--ln);padding:34px 0 46px;color:var(--fr);font-s
 
 <section class="fim"><div class="w"><h2>Conte qual tarefa você quer tirar da frente</h2><a class="bt" data-wa="Oi! Quero tirar uma tarefa repetitiva da minha empresa. Podemos conversar?">Falar no WhatsApp</a><small>Quem responde é o próprio sistema da Marco Verde. Peça uma pessoa e eu assumo.</small></div></section>
 </main>
-<footer><div class="w"><span>© 2026 Marco Verde. Todos os direitos reservados.</span><a href="/">Site</a><a href="/blog/">Blog</a><a href="/privacidade/">Privacidade</a></div></footer>
+<footer><div class="w"><span>© 2026 Marco Verde. Todos os direitos reservados.</span><a href="/">Site</a><a href="/blog/">Blog</a><a href="/ferramentas/">Ferramentas grátis</a><a href="/privacidade/">Privacidade</a></div></footer>
 <div class="barra" id="barra"><a class="bt" data-wa="Oi! Vi a página da Marco Verde e quero saber o que dá para automatizar na minha empresa.">Falar no WhatsApp</a></div>
 <script>
 (function(){var Z='5522997761164',$=function(i){return document.getElementById(i)},K='mv_origem';
@@ -157,10 +169,11 @@ window.mvOrigem=ler;
 var R=function(v){return'R$ '+Math.round(v).toLocaleString('pt-BR')};
 function conta(){var p=+$('pes').value,m=+$('min').value,s=+$('sal').value,h=p*m/60*22,a=h*s/220*12,t=document.querySelector('[name=t]:checked').value,hh=Math.floor(m/60),mm=m%60;
 $('o1').textContent=p;$('o2').textContent=hh?hh+'h'+(mm?String(mm).padStart(2,'0'):''):mm+' min';$('o3').textContent=R(s);$('n').textContent=R(a);$('h').textContent='São '+h.toLocaleString('pt-BR',{maximumFractionDigits:1})+' horas de trabalho por mês.';
+var hi=Math.round(h);$('hv').textContent=hi===1?'1 hora':hi.toLocaleString('pt-BR')+' horas';
 liga($('bz'),'Oi! Fiz a conta na página da Marco Verde. A tarefa que mais pesa aqui é '+t+': cerca de '+h.toLocaleString('pt-BR',{maximumFractionDigits:1})+' horas por mês, '+R(a)+' por ano. Dá para tirar isso da frente?')}
 document.querySelector('.conta form').addEventListener('input',conta);conta();
 /* o 3D e um video pronto: so baixa se a pessoa nao pediu menos movimento nem economia de dados */
-var v=$('v3d'),c=navigator.connection||{};if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&!c.saveData){v.src='/assets/encaixe.mp4';v.play().catch(function(){})}
+var v=$('v3d'),c=navigator.connection||{};if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&!c.saveData){v.src='/assets/encaixe.mp4?v=2';v.play().catch(function(){})}
 if('IntersectionObserver'in window){new IntersectionObserver(function(e){$('barra').classList.toggle('on',!e[0].isIntersecting);if(v.src){e[0].isIntersecting?v.play().catch(function(){}):v.pause()}},{threshold:.05}).observe($('capa'))}
 })();
 </script>
