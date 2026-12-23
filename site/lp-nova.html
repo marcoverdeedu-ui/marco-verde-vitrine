@@ -135,8 +135,8 @@ footer{border-top:1px solid var(--ln);padding:34px 0 46px;color:var(--fr);font-s
 <div><h3>Painel com os seus números</h3><div><p>Vendas, marketing, atendimento, operações, financeiro, RH e jurídico. O dono vê tudo e cada gestor vê a sua área.</p></div></div>
 <div><h3>Sistemas que conversam</h3><div><p>Ligamos o que você já usa: planilha, agenda, CRM, e-mail. A informação entra uma vez e chega aonde precisa.</p></div></div></div></div></section>
 
-<section class="prova"><div class="w"><video src="/assets/video-site.mp4" poster="/assets/video-site.jpg" width="720" height="1280" muted loop playsinline controls preload="none" aria-label="Vídeo sem som: o painel responde quanto a empresa vendeu no mês"></video>
-<div><h2>Quando o dado não existe, a tela diz “aguardando”</h2><p>Número inventado faz a empresa decidir errado. Por isso o painel só mostra o que está registrado, e avisa quando falta.</p><p>O vídeo tem 14 segundos e usa dados de demonstração.</p></div></div></section>
+<section class="prova"><div class="w"><video class="roda" src="/assets/video-site.mp4" poster="/assets/video-site.jpg" width="720" height="1280" muted loop playsinline preload="metadata" aria-label="Vídeo sem som: o painel responde quanto a empresa vendeu no mês"></video>
+<div><h2>Quando o dado não existe, a tela diz “aguardando”</h2><p>Número inventado faz a empresa decidir errado. Por isso o painel só mostra o que está registrado, e avisa quando falta.</p><p>Tela com dados de demonstração.</p></div></div></section>
 
 <section class="claro"><div class="w"><h2>Da conversa ao funcionamento</h2><ol class="passos">
 <li><h3>Conversa</h3><p>Você mostra a rotina e a gente acha a tarefa que mais pesa. Sem custo.</p></li>
@@ -172,6 +172,7 @@ $('o1').textContent=p;$('o2').textContent=hh?hh+'h'+(mm?String(mm).padStart(2,'0
 var hi=Math.round(h);$('hv').textContent=hi===1?'1 hora':hi.toLocaleString('pt-BR')+' horas';
 liga($('bz'),'Oi! Fiz a conta na página da Marco Verde. A tarefa que mais pesa aqui é '+t+': cerca de '+h.toLocaleString('pt-BR',{maximumFractionDigits:1})+' horas por mês, '+R(a)+' por ano. Dá para tirar isso da frente?')}
 document.querySelector('.conta form').addEventListener('input',conta);conta();
+document.querySelectorAll('video.roda').forEach(function(v){var q=matchMedia('(prefers-reduced-motion:reduce)').matches,t=function(){v.play().catch(function(){})},p=false;v.addEventListener('mouseenter',t);v.addEventListener('touchstart',function(){t()},{passive:true});v.addEventListener('click',function(){if(matchMedia('(hover:hover)').matches){p=!v.paused;p?v.pause():t()}});if('IntersectionObserver'in window)new IntersectionObserver(function(e){e[0].isIntersecting?(q||p||t()):v.pause()},{threshold:.35}).observe(v)});
 /* o 3D e um video pronto: so baixa se a pessoa nao pediu menos movimento nem economia de dados */
 var v=$('v3d'),c=navigator.connection||{};if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&!c.saveData){v.src='/assets/encaixe.mp4?v=2';v.play().catch(function(){})}
 if('IntersectionObserver'in window){new IntersectionObserver(function(e){$('barra').classList.toggle('on',!e[0].isIntersecting);if(v.src){e[0].isIntersecting?v.play().catch(function(){}):v.pause()}},{threshold:.05}).observe($('capa'))}
