@@ -1,0 +1,28 @@
+<style>
+.fw{padding:52px 0 76px}.fw .w{max-width:1040px}.fw .duas{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:44px;align-items:start}
+.fw label{display:block;font-weight:600;font-size:16px;margin:0 0 18px}.fw label small{display:block;font-weight:400;font-size:15px;color:#c3d0c9;margin-top:2px}
+.fw input,.fw textarea,.fw select{display:block;width:100%;margin-top:8px;min-height:52px;padding:12px 14px;font:400 18px Inter,sans-serif;color:#fff;background:#06140d;border:1.5px solid #3a5a49;border-radius:12px}
+.fw input:focus,.fw textarea:focus,.fw select:focus{outline:2px solid var(--neon);outline-offset:1px}
+.fw .dd{align-items:end;display:grid;grid-template-columns:1fr 1fr;gap:0 18px}.fw .res{position:sticky;top:92px;border:1.5px solid var(--neon);border-radius:18px;padding:28px;background:rgba(6,20,13,.8)}
+.fw .res .g{font:600 clamp(48px,7vw,76px)/1.05 Oswald,sans-serif;color:var(--neon);margin:6px 0 10px}.fw .res p{margin:0;color:#d5e0da}.fw .res table{width:100%;border-collapse:collapse;margin-top:20px;font-size:16px}.fw .res td{padding:9px 0;border-top:1px solid #21372c}.fw .res td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.fw .res .av{margin-top:18px;color:#ffd76e}.fw .res .av:empty{display:none}.fw .ex{margin-top:44px;max-width:66ch;color:#d5e0da}.fw .ex h2{color:#fff;font-size:30px;margin:0 0 12px}
+@media(max-width:820px){.fw{padding:32px 0 52px}.fw .duas{grid-template-columns:minmax(0,1fr);gap:26px}.fw .res{position:static}}@media(max-width:420px){.fw .dd{align-items:end;grid-template-columns:1fr}}
+</style>
+<div class="capab"><div class="w"><h1>Por quanto vender para sobrar dinheiro?</h1><p>Coloque o custo e as porcentagens. O preço aparece na hora, com o caminho de cada real.</p></div></div>
+<section class="fw" id="preco"><div class="w"><noscript><p>A calculadora precisa de JavaScript ligado no navegador.</p></noscript><div class="duas"><form onsubmit="return false" aria-label="Calculadora de preço de venda">
+<div class="dd"><label>Quanto você paga no produto (R$)<input id="c1" inputmode="decimal" value="50,00"></label><label>Frete e embalagem (R$)<input id="c2" inputmode="decimal" value="5,00"></label></div>
+<div class="dd"><label>Imposto sobre a venda (%)<small>Confirme com o contador</small><input id="p1" inputmode="decimal" value="6"></label><label>Taxa do cartão ou do site (%)<small>Use a do parcelado, se parcelar</small><input id="p2" inputmode="decimal" value="4"></label></div>
+<div class="dd"><label>Comissão de quem vende (%)<small>Zero, se não pagar</small><input id="p3" inputmode="decimal" value="0"></label><label>Contas do mês (%)<small>Aluguel, luz e equipe</small><input id="p4" inputmode="decimal" value="20"></label></div>
+<label>Lucro que você quer (%)<small>O que sobra depois de pagar tudo</small><input id="p5" inputmode="decimal" value="15"></label>
+<label>Preço que você cobra hoje (R$)<small>Se quiser comparar</small><input id="h" inputmode="decimal" value=""></label></form>
+<div class="res" role="status" aria-live="polite"><p>Preço de venda</p><div class="g" id="pv"></div><p id="px"></p><table><tbody id="tb"></tbody></table><p class="av" id="av"></p></div></div>
+<div class="ex"><h2>Por que somar a porcentagem em cima do custo dá errado</h2><p>Imposto, cartão e comissão são cobrados sobre o preço de venda, não sobre o custo. Quem soma 45% em cima de R$ 55 cobra R$ 79,75. Quando tira 45% desse preço, sobram R$ 43,86, menos do que pagou. A conta certa divide o custo pelo que resta: R$ 55 dividido por 0,55 dá R$ 100.</p><h2 style="margin-top:30px">Como saber a porcentagem das contas do mês</h2><p>Some aluguel, luz, internet, equipe e contador de um mês. Divida pelo total vendido no mesmo mês e multiplique por 100. Quem gasta R$ 6.000 e vende R$ 30.000 usa 20%.</p></div></div></section>
+<script>(function(){var $=function(i){return document.getElementById(i)},n=function(i){var v=$(i).value.trim().replace(/[^\d.,]/g,'');if(v.indexOf(',')>=0)v=v.replace(/\./g,'').replace(',','.');return Math.max(0,parseFloat(v)||0)},r=function(v){return v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'})},N=['Imposto','Cartão ou site','Comissão','Contas do mês','Seu lucro'];
+function f(){var c=n('c1')+n('c2'),p=[1,2,3,4,5].map(function(i){return n('p'+i)}),s=p.reduce(function(a,b){return a+b},0),h=n('h'),a='';
+if(!c){$('pv').textContent='R$ 0,00';$('px').textContent='Escreva quanto você paga no produto.';$('tb').innerHTML='';$('av').textContent='';return}
+if(s>=100){$('pv').textContent='Não fecha';$('px').textContent='As porcentagens somam '+s.toLocaleString('pt-BR')+'%. Não sobra nada do preço para pagar o produto.';$('tb').innerHTML='';$('av').textContent='';return}
+var v=c/(1-s/100),z=c/(1-(s-p[4])/100);$('pv').textContent=r(v);$('px').textContent='Até '+r(z)+' você ainda não perde dinheiro. Abaixo disso, sim.';
+$('tb').innerHTML='<tr><td>Produto, frete e embalagem</td><td>'+r(c)+'</td></tr>'+p.map(function(x,i){return x?'<tr><td>'+N[i]+' ('+x.toLocaleString('pt-BR')+'%)</td><td>'+r(v*x/100)+'</td></tr>':''}).join('');
+if(h){var l=h*(1-(s-p[4])/100)-c;a=l>0.004?'Cobrando '+r(h)+', sobram '+r(l)+' por venda.':l<-0.004?'Cobrando '+r(h)+', você perde '+r(-l)+' em cada venda.':'Cobrando '+r(h)+', você empata: não ganha nem perde.'}$('av').textContent=a;
+window.mvRespostas={preco:r(v),hoje:h?r(h):''}}
+document.querySelector('#preco form').addEventListener('input',f);f()})()</script>
