@@ -1,12 +1,13 @@
 # Vitrine da Marco Verde
 
-Três projetos próprios, explicados por dentro. Aqui você vê o problema, como a solução funciona e as telas. O código do produto é fechado.
+Quatro projetos próprios, explicados por dentro. Aqui você vê o problema, como a solução funciona e as telas. O código do produto é fechado.
 
 > Tudo está em teste na minha própria empresa. As telas usam números de exemplo.
 
 1. [Painéis por departamento](#1-painéis-por-departamento)
 2. [Assistente de WhatsApp](#2-assistente-de-whatsapp)
 3. [Integrações entre sistemas](#3-integrações-entre-sistemas)
+4. [CRM com funis por departamento](#4-crm-com-funis-por-departamento)
 
 ---
 
@@ -28,6 +29,15 @@ flowchart LR
   D --> E[Painel do departamento]
   L[Login da pessoa] --> C
 ```
+
+### A planilha vira indicador sozinha
+
+A empresa continua usando a planilha dela. Na primeira vez, uma pessoa confere para onde vai cada coluna. Depois disso, o sistema olha a planilha a cada 10 minutos e atualiza o painel, sem gastar inteligência artificial.
+
+![Tela que liga cada coluna da planilha a um número do painel, com dados de exemplo](imagens/planilha-vira-indicador.png)
+
+- **O que não dá para entender fica de fora, com aviso.** Linha sem data ou texto no lugar de número não entra na conta.
+- **Mês que some da planilha não some do painel.** O número fica, e a pessoa é avisada para conferir.
 
 **Decisões que fizeram diferença**
 
@@ -82,6 +92,33 @@ flowchart LR
 - **Aviso quando falha**, em vez de silêncio.
 - **Cópia antes de mudar** e registro de cada alteração.
 - **Nome de cliente não circula sem precisar.** O painel de vendas recebe só a contagem de cada etapa do funil.
+
+---
+
+## 4. CRM com funis por departamento
+
+**O problema:** o vendedor anota no caderno, o atendimento usa outra planilha, e ninguém sabe quem ficou de ligar.
+
+**A solução:** um quadro por departamento, com a próxima ação e a data em cada cartão. Quando a venda fecha, o cliente passa sozinho para o quadro de quem vai atender.
+
+![Quadro de pré-vendas do CRM, com empresas inventadas](imagens/crm-vendas.png)
+
+```mermaid
+flowchart LR
+  S[Site] --> P[Pré-vendas]
+  W[WhatsApp] --> P
+  I[Indicação] --> P
+  P --> F[Fechamento]
+  F --> C[Contrato assinado]
+  C --> O[Começo do trabalho]
+  O --> A[Acompanhamento do cliente]
+```
+
+**Decisões que fizeram diferença**
+
+- **Todo cartão tem próxima ação e data.** Cartão parado demais em uma etapa aparece marcado.
+- **Cada pessoa vê o que é dela.** O gestor vê a equipe toda, e o vendedor vê os próprios cartões.
+- **O histórico fica no cartão.** Dá para saber quando mudou de etapa e quem mudou.
 
 ---
 
